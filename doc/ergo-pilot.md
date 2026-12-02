@@ -1,0 +1,5 @@
+# Amazon Ergo evaluation integration
+Paperclip orchestrates external agents; a model is not itself an agent adapter. Start with a dedicated sandbox agent using the COMP CRM synthetic evaluator, then evaluate an approved Bedrock-compatible coding agent or authenticated HTTP adapter. Do not alter existing agent configs or budgets.
+Architecture: Paperclip task -> isolated runner -> approved AI gateway or Bedrock -> structured result -> Paperclip review. Use synthetic tasks only; no mailbox, CRM mutations, shell tools, or production secrets. Keep credentials server-side, restrict outbound hosts, cap tokens and total spend, require explicit approval for side effects, enforce idempotent task IDs and reject unexpected model/tool output.
+Acceptance: verified adapter contract and model availability; mocked timeout, replay, unauthorized access and prompt injection tests; audit metadata without prompts/secrets; baseline comparison; rollback by disabling the pilot agent. No deployment until these checks pass.
+Upstream evaluator: https://github.com/lumenstech/comp-crm/tree/pilot/amazon-ergo-evaluation
